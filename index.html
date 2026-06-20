@@ -4,6 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>RR Exports – Premium Agricultural & Food Exports</title>
+    
+    <!-- SEO Meta Description -->
+    <meta name="description" content="RR Exports - Trusted Indian exporter of premium agricultural commodities, frozen foods, textiles, and spices. Quality assured, global delivery from farm to market." />
+    
     <!-- Google Font for clean look -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -149,6 +153,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            font-size: 1.2rem;
         }
 
         /* ----- PRODUCTS (cards) ----- */
@@ -183,6 +188,7 @@
             border-bottom: 1px solid #f0f5f1;
         }
         .product-card ul li:last-child { border-bottom: none; }
+        .product-card p { font-size: 0.95rem; color: #2d4a3e; }
 
         /* ----- WHY US ----- */
         .why-grid {
@@ -223,14 +229,16 @@
         .proposal-item .value { font-size: 1rem; color: #2d4a3e; }
 
         /* ----- CONTACT ----- */
-        .contact-info {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 40px;
+        .contact-wrapper {
             background: #ffffff;
             padding: 30px 32px;
             border-radius: 18px;
             border: 1px solid #e5eee8;
+        }
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
         }
         .contact-block { flex: 1; min-width: 200px; }
         .contact-block h4 {
@@ -239,6 +247,14 @@
             margin-bottom: 6px;
         }
         .contact-block p { color: #2e4d3d; }
+        .contact-privacy-note {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e8ede9;
+            font-size: 0.85rem;
+            color: #5a7a69;
+        }
+        .contact-privacy-note a { color: #1f4f3b; text-decoration: underline; cursor: pointer; }
 
         /* ----- FOOTER & LEGAL MODALS ----- */
         footer {
@@ -367,6 +383,33 @@
         .cookie-banner .btn-decline:hover { background: #2d4a3e; }
         .cookie-banner.hidden { display: none; }
 
+        /* ----- BACK TO TOP BUTTON (NEW) ----- */
+        #backToTop {
+            position: fixed;
+            bottom: 100px;
+            right: 24px;
+            background: #1f4f3b;
+            color: #fff;
+            padding: 12px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            z-index: 99;
+        }
+        #backToTop.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        #backToTop:hover { background: #14382b; transform: translateY(-2px); }
+
         /* ----- RESPONSIVE ----- */
         @media (max-width: 768px) {
             .hero h1 { font-size: 2.4rem; }
@@ -376,6 +419,7 @@
             .proposal-grid { grid-template-columns: 1fr; gap: 12px; }
             .contact-info { flex-direction: column; gap: 20px; }
             .modal-content { padding: 24px 18px; }
+            #backToTop { bottom: 80px; right: 16px; padding: 10px 14px; font-size: 0.8rem; }
         }
         @media (max-width: 480px) {
             .container { padding: 0 16px; }
@@ -515,22 +559,31 @@
     </div>
 </section>
 
-<!-- CONTACT -->
+<!-- CONTACT (UPDATED) -->
 <section id="contact">
     <div class="container">
         <h2 class="section-title">Contact Us</h2>
-        <div class="contact-info">
-            <div class="contact-block">
-                <h4>📍 Address</h4>
-                <p>P6, 402, Empire Estate, Old Mumbai, Pune Road,<br />Pimpri Chinchwad, Pune, Maharashtra, India – 411019</p>
+        <div class="contact-wrapper">
+            <p style="margin-bottom:20px; font-size:1.05rem; color:#2d4a3e;">
+                📬 Have questions or ready to place an order? Reach out to us directly – we respond within 24 hours.
+            </p>
+            <div class="contact-info">
+                <div class="contact-block">
+                    <h4>📍 Address</h4>
+                    <p>P6, 402, Empire Estate, Old Mumbai, Pune Road,<br />Pimpri Chinchwad, Pune, Maharashtra, India – 411019</p>
+                </div>
+                <div class="contact-block">
+                    <h4>📞 Phone</h4>
+                    <p><a href="tel:+918369512500">+91 83695 12500</a></p>
+                </div>
+                <div class="contact-block">
+                    <h4>✉️ Email</h4>
+                    <p><a href="mailto:rahullkhupte356@gmail.com">rahullkhupte356@gmail.com</a></p>
+                </div>
             </div>
-            <div class="contact-block">
-                <h4>📞 Phone</h4>
-                <p><a href="tel:+918369512500">+91 83695 12500</a></p>
-            </div>
-            <div class="contact-block">
-                <h4>✉️ Email</h4>
-                <p><a href="mailto:rahullkhupte356@gmail.com">rahullkhupte356@gmail.com</a></p>
+            <!-- GDPR / Privacy Notice for Contact -->
+            <div class="contact-privacy-note">
+                <p>🔒 By contacting us via phone or email, you agree to our <a onclick="openModal('privacy')">Privacy Policy</a>. Your data is safe with us and will only be used to respond to your enquiry.</p>
             </div>
         </div>
     </div>
@@ -545,7 +598,7 @@
             <span onclick="openModal('cookies')">Cookie Policy</span>
         </div>
         <div class="footer-copy">
-            &copy; 2026 RR Exports. All rights reserved.
+            &copy; <span id="currentYear"></span> RR Exports. All rights reserved.
         </div>
     </div>
 </footer>
@@ -647,14 +700,11 @@
 
     // ----- COOKIE CONSENT -----
     function setCookieConsent(accepted) {
-        // Store preference for 365 days
         const expiry = new Date();
         expiry.setFullYear(expiry.getFullYear() + 1);
         document.cookie = 'cookie_consent=' + (accepted ? 'accepted' : 'declined') +
                           '; expires=' + expiry.toUTCString() + '; path=/; SameSite=Lax';
-        // Hide banner
         document.getElementById('cookieBanner').classList.add('hidden');
-        // If accepted, we could load analytics here – but we have none yet.
         if (accepted) {
             console.log('Analytics consent granted (placeholder)');
         } else {
@@ -666,15 +716,11 @@
     (function checkConsent() {
         const match = document.cookie.match(/cookie_consent=([^;]+)/);
         if (match) {
-            // Already set, hide banner
             document.getElementById('cookieBanner').classList.add('hidden');
-        } else {
-            // Show banner (default visible)
-            document.getElementById('cookieBanner').classList.remove('hidden');
         }
     })();
 
-    // ----- SMOOTH SCROLL FOR NAV (optional) -----
+    // ----- SMOOTH SCROLL FOR NAV -----
     document.querySelectorAll('.nav-links a[href^="#"]').forEach(link => {
         link.addEventListener('click', function(e) {
             const targetId = this.getAttribute('href');
@@ -685,6 +731,27 @@
                 target.scrollIntoView({ behavior: 'smooth' });
             }
         });
+    });
+
+    // ----- DYNAMIC COPYRIGHT YEAR (NEW) -----
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // ----- BACK TO TOP BUTTON (NEW) -----
+    const backToTopBtn = document.createElement('button');
+    backToTopBtn.id = 'backToTop';
+    backToTopBtn.innerHTML = '↑ Top';
+    document.body.appendChild(backToTopBtn);
+
+    window.addEventListener('scroll', function() {
+        if (window.scrollY > 400) {
+            backToTopBtn.classList.add('visible');
+        } else {
+            backToTopBtn.classList.remove('visible');
+        }
+    });
+
+    backToTopBtn.addEventListener('click', function() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 </script>
 
