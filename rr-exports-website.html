@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RR Exports – Premium Agricultural & Food Exports</title>
+    <!-- Google Font for clean look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+    <style>
+        /* ----- RESET & BASE ----- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', -apple-system, system-ui, sans-serif;
+            background: #fafaf7;
+            color: #1e2b2c;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+        a { text-decoration: none; color: inherit; }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ----- HEADER / NAV ----- */
+        header {
+            background: #ffffff;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: #1f4f3b;
+        }
+        .logo span { color: #b68b5c; }
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        .nav-links a { color: #2d4a3e; transition: color 0.2s; }
+        .nav-links a:hover { color: #b68b5c; }
+        .nav-links a[href="#contact"] {
+            background: #1f4f3b;
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 40px;
+            transition: background 0.2s;
+        }
+        .nav-links a[href="#contact"]:hover { background: #14382b; }
+
+        /* ----- HERO ----- */
+        .hero {
+            background: linear-gradient(135deg, #eaf3ee 0%, #d4e3da 100%);
+            padding: 80px 0 60px;
+            text-align: center;
+            border-bottom: 1px solid #c2d6cb;
+        }
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            color: #1f4f3b;
+            letter-spacing: -1px;
+        }
+        .hero .tagline {
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: #3d5f4e;
+            margin-top: 8px;
+        }
+        .hero .sub {
+            max-width: 640px;
+            margin: 20px auto 0;
+            color: #2e4d3d;
+            font-size: 1.1rem;
+        }
+
+        /* ----- SECTIONS (common) ----- */
+        section {
+            padding: 60px 0;
+            border-bottom: 1px solid #e8ede9;
+        }
+        section:last-of-type { border-bottom: none; }
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: #1f4f3b;
+            margin-bottom: 24px;
+            letter-spacing: -0.5px;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: #b68b5c;
+            margin-top: 10px;
+            border-radius: 4px;
+        }
+
+        /* ----- ABOUT ----- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        .about-text p { font-size: 1.05rem; color: #2e443a; }
+        .about-highlights {
+            list-style: none;
+            margin-top: 20px;
+        }
+        .about-highlights li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .about-highlights li::before {
+            content: '✓';
+            color: #b68b5c;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        .about-img-placeholder {
+            background: #dce8e1;
+            border-radius: 16px;
+            padding: 40px 20px;
+            text-align: center;
+            color: #2f5a44;
+            font-weight: 500;
+            border: 1px dashed #8fb09b;
+            min-height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ----- PRODUCTS (cards) ----- */
+        .product-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+        .product-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 24px 20px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+            border: 1px solid #e5eee8;
+            transition: transform 0.15s;
+        }
+        .product-card:hover { transform: translateY(-4px); }
+        .product-card h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #1f4f3b;
+            margin-bottom: 8px;
+        }
+        .product-card ul {
+            list-style: none;
+            margin-top: 10px;
+        }
+        .product-card ul li {
+            padding: 4px 0;
+            font-size: 0.95rem;
+            border-bottom: 1px solid #f0f5f1;
+        }
+        .product-card ul li:last-child { border-bottom: none; }
+
+        /* ----- WHY US ----- */
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+        }
+        .why-item {
+            background: #ffffff;
+            padding: 20px 18px;
+            border-radius: 14px;
+            border-left: 4px solid #b68b5c;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+        .why-item strong { display: block; font-size: 1.1rem; color: #1f4f3b; }
+
+        /* ----- BUSINESS PROPOSAL (table-like) ----- */
+        .proposal-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px 40px;
+            background: #ffffff;
+            padding: 28px 32px;
+            border-radius: 18px;
+            border: 1px solid #e5eee8;
+        }
+        .proposal-item {
+            display: flex;
+            flex-direction: column;
+        }
+        .proposal-item .label {
+            font-weight: 600;
+            color: #1f4f3b;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .proposal-item .value { font-size: 1rem; color: #2d4a3e; }
+
+        /* ----- CONTACT ----- */
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            background: #ffffff;
+            padding: 30px 32px;
+            border-radius: 18px;
+            border: 1px solid #e5eee8;
+        }
+        .contact-block { flex: 1; min-width: 200px; }
+        .contact-block h4 {
+            font-weight: 600;
+            color: #1f4f3b;
+            margin-bottom: 6px;
+        }
+        .contact-block p { color: #2e4d3d; }
+
+        /* ----- FOOTER & LEGAL MODALS ----- */
+        footer {
+            background: #1e2b2c;
+            color: #cbd9d0;
+            padding: 40px 0 28px;
+            margin-top: 10px;
+        }
+        footer a { color: #d6e3db; text-decoration: underline; cursor: pointer; }
+        footer a:hover { color: #ffffff; }
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px 32px;
+            margin-top: 10px;
+        }
+        .footer-links span { cursor: pointer; text-decoration: underline; }
+        .footer-links span:hover { color: #fff; }
+        .footer-copy {
+            margin-top: 24px;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* MODAL (for policies) */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+        }
+        .modal.open { display: flex; }
+        .modal-content {
+            background: #ffffff;
+            max-width: 680px;
+            width: 92%;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 36px 32px;
+            border-radius: 24px;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .modal-content h2 {
+            font-size: 1.8rem;
+            color: #1f4f3b;
+            margin-bottom: 16px;
+        }
+        .modal-content h3 {
+            font-size: 1.2rem;
+            margin: 20px 0 8px;
+            color: #1f4f3b;
+        }
+        .modal-content p, .modal-content li {
+            color: #2e443a;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+        .modal-content ul { padding-left: 20px; }
+        .close-btn {
+            position: sticky;
+            top: 0;
+            float: right;
+            background: #eef3f0;
+            border: none;
+            font-size: 1.6rem;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1f4f3b;
+            transition: 0.15s;
+        }
+        .close-btn:hover { background: #d6e3db; }
+
+        /* ----- COOKIE CONSENT BANNER ----- */
+        .cookie-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: #1e2b2c;
+            color: #eef3f0;
+            padding: 16px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 16px 24px;
+            z-index: 1000;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
+            font-size: 0.95rem;
+        }
+        .cookie-banner p { flex: 1; min-width: 200px; margin: 0; }
+        .cookie-banner a { color: #d6e3db; text-decoration: underline; cursor: pointer; }
+        .cookie-banner .btn-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .cookie-banner button {
+            padding: 8px 24px;
+            border: none;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.15s;
+            font-size: 0.9rem;
+        }
+        .cookie-banner .btn-accept {
+            background: #b68b5c;
+            color: #fff;
+        }
+        .cookie-banner .btn-accept:hover { background: #a0744a; }
+        .cookie-banner .btn-decline {
+            background: transparent;
+            color: #d6e3db;
+            border: 1px solid #5a7a69;
+        }
+        .cookie-banner .btn-decline:hover { background: #2d4a3e; }
+        .cookie-banner.hidden { display: none; }
+
+        /* ----- RESPONSIVE ----- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.4rem; }
+            .hero .tagline { font-size: 1.2rem; }
+            .nav-links { gap: 16px; font-size: 0.85rem; flex-wrap: wrap; }
+            .about-grid { grid-template-columns: 1fr; }
+            .proposal-grid { grid-template-columns: 1fr; gap: 12px; }
+            .contact-info { flex-direction: column; gap: 20px; }
+            .modal-content { padding: 24px 18px; }
+        }
+        @media (max-width: 480px) {
+            .container { padding: 0 16px; }
+            .section-title { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="container nav">
+        <div class="logo">RR <span>EXPORTS</span></div>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#products">Products</a>
+            <a href="#why">Why Us</a>
+            <a href="#proposal">Proposal</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="container">
+        <h1>From Our Land to Your Market</h1>
+        <div class="tagline">RR Exports – Premium Agricultural &amp; Food Products</div>
+        <p class="sub">Trusted exporter of high‑quality agricultural commodities, frozen foods, and textiles – connecting Indian farmers and manufacturers to global buyers with reliability and care.</p>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <div class="container">
+        <h2 class="section-title">About Us</h2>
+        <div class="about-grid">
+            <div class="about-text">
+                <p>We export premium agricultural products to international markets, ensuring quality, safety, and timely delivery from farm to destination. With a strong focus on agricultural commodities, we connect trusted suppliers with global buyers, ensuring smooth and efficient trade operations.</p>
+                <ul class="about-highlights">
+                    <li>Strict quality control at every stage</li>
+                    <li>Strong sourcing network across India</li>
+                    <li>Bulk supply &amp; custom packaging</li>
+                    <li>On‑time delivery with reliable logistics</li>
+                </ul>
+            </div>
+            <div class="about-img-placeholder">
+                🌾 From Indian farms to world markets
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+    <div class="container">
+        <h2 class="section-title">Product Portfolio</h2>
+        <div class="product-categories">
+
+            <div class="product-card">
+                <h3>🌱 Coffee Green Beans</h3>
+                <p>Carefully sourced from quality plantations, selected for freshness, aroma, and superior roasting characteristics.</p>
+            </div>
+
+            <div class="product-card">
+                <h3>🍚 Rice</h3>
+                <p>Premium varieties with excellent grain quality, natural taste, and consistent cooking results – processed and packed to maintain purity.</p>
+            </div>
+
+            <div class="product-card">
+                <h3>🌿 Spices</h3>
+                <ul>
+                    <li><strong>Turmeric</strong> – rich colour, high curcumin content</li>
+                    <li><strong>Cumin (Jeera)</strong> – strong aroma, distinctive flavour</li>
+                    <li><strong>Black Pepper</strong> – sun‑dried, bold flavour</li>
+                </ul>
+            </div>
+
+            <div class="product-card">
+                <h3>🌽 Grains &amp; Pulses</h3>
+                <ul>
+                    <li><strong>Yellow Maize</strong> – for food processing &amp; feed</li>
+                    <li><strong>Soya Beans</strong> – high protein, export grade</li>
+                    <li><strong>Pigeon Pea (Toor Dal)</strong> – premium pulses</li>
+                </ul>
+            </div>
+
+            <div class="product-card">
+                <h3>❄️ Frozen Foods</h3>
+                <ul>
+                    <li>Frozen Chicken – tender, natural flavour</li>
+                    <li>Frozen Mutton / Lamb – premium cuts</li>
+                    <li>Eggs – high‑quality, bulk supply</li>
+                </ul>
+                <p style="margin-top:8px;font-size:0.9rem;">Processed under strict hygiene and packed to international food safety standards.</p>
+            </div>
+
+            <div class="product-card">
+                <h3>👗 Textile &amp; Apparel</h3>
+                <p>High‑quality lingerie and innerwear in Cotton, Modal, Nylon, Spandex, Lace – XS to Plus sizes. Custom branding and private labeling available.</p>
+                <p style="margin-top:8px;font-size:0.9rem;">We also source other non‑perishable items per buyer requirements.</p>
+            </div>
+
+        </div>
+        <p style="margin-top:24px;color:#2e4d3d;font-weight:500;">All products available in bulk and customizable export packaging.</p>
+    </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+    <div class="container">
+        <h2 class="section-title">Why Choose Us?</h2>
+        <div class="why-grid">
+            <div class="why-item"><strong>Trusted Exporter</strong> of agricultural and food products with proven track record.</div>
+            <div class="why-item"><strong>Quality Assurance</strong> – strict checks at every stage from sourcing to shipment.</div>
+            <div class="why-item"><strong>Strong Sourcing Network</strong> across India ensures consistent supply.</div>
+            <div class="why-item"><strong>Bulk Capability</strong> – FCL / container loads handled efficiently.</div>
+            <div class="why-item"><strong>Custom Solutions</strong> – packaging, private labeling, and tailored orders.</div>
+            <div class="why-item"><strong>Reliable Logistics</strong> – on‑time delivery with global shipping partners.</div>
+            <div class="why-item"><strong>Long‑term Partnerships</strong> – we focus on sustainable business relationships.</div>
+        </div>
+    </div>
+</section>
+
+<!-- BUSINESS PROPOSAL -->
+<section id="proposal">
+    <div class="container">
+        <h2 class="section-title">Business Proposal</h2>
+        <div class="proposal-grid">
+            <div class="proposal-item"><span class="label">Order Terms</span><span class="value">FCL / Bulk preferred, negotiable case‑to‑case</span></div>
+            <div class="proposal-item"><span class="label">Price Basis</span><span class="value">FOB / CIF / CNF (depending on port)</span></div>
+            <div class="proposal-item"><span class="label">Packing</span><span class="value">Jute, PP, vacuum, or custom packaging</span></div>
+            <div class="proposal-item"><span class="label">Shipment</span><span class="value">Timely dispatch subject to shipping line availability</span></div>
+            <div class="proposal-item"><span class="label">Inspection</span><span class="value">Quality verified before shipment</span></div>
+            <div class="proposal-item"><span class="label">Commitment</span><span class="value">Reliable supply and long‑term cooperation</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <div class="container">
+        <h2 class="section-title">Contact Us</h2>
+        <div class="contact-info">
+            <div class="contact-block">
+                <h4>📍 Address</h4>
+                <p>P6, 402, Empire Estate, Old Mumbai, Pune Road,<br />Pimpri Chinchwad, Pune, Maharashtra, India – 411019</p>
+            </div>
+            <div class="contact-block">
+                <h4>📞 Phone</h4>
+                <p><a href="tel:+918369512500">+91 83695 12500</a></p>
+            </div>
+            <div class="contact-block">
+                <h4>✉️ Email</h4>
+                <p><a href="mailto:rahullkhupte356@gmail.com">rahullkhupte356@gmail.com</a></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER + LEGAL LINKS -->
+<footer>
+    <div class="container">
+        <div class="footer-links">
+            <span onclick="openModal('privacy')">Privacy Policy</span>
+            <span onclick="openModal('acceptable')">Acceptable Use Policy</span>
+            <span onclick="openModal('cookies')">Cookie Policy</span>
+        </div>
+        <div class="footer-copy">
+            &copy; 2026 RR Exports. All rights reserved.
+        </div>
+    </div>
+</footer>
+
+<!-- ========== MODALS ========== -->
+<!-- PRIVACY POLICY -->
+<div id="modal-privacy" class="modal">
+    <div class="modal-content">
+        <button class="close-btn" onclick="closeModal('privacy')">&times;</button>
+        <h2>Privacy Policy</h2>
+        <p><strong>Last updated:</strong> June 2026</p>
+        <p>RR Exports (“we”, “our”, “us”) respects your privacy. This policy explains how we handle any personal data you provide when using our website.</p>
+        <h3>Information we collect</h3>
+        <ul>
+            <li><strong>Contact form:</strong> If you use our contact form (when we add it later), we collect your name, email, phone, and message.</li>
+            <li><strong>Cookies:</strong> We use minimal essential cookies for site functionality. Non‑essential cookies (e.g., analytics) are only set with your consent.</li>
+        </ul>
+        <h3>How we use your data</h3>
+        <ul>
+            <li>To respond to your enquiries and provide quotes.</li>
+            <li>To improve our website and services.</li>
+            <li>To comply with legal obligations.</li>
+        </ul>
+        <h3>Data security</h3>
+        <p>We implement appropriate technical and organisational measures to protect your data against unauthorised access, loss, or alteration.</p>
+        <h3>Your rights (GDPR / Indian law)</h3>
+        <p>You have the right to access, correct, or delete your personal data. Contact us at the email above.</p>
+        <h3>Third‑party links</h3>
+        <p>Our site may contain links to external sites. We are not responsible for their privacy practices.</p>
+        <p>We will update this policy as needed. Continued use of the site constitutes acceptance of this policy.</p>
+    </div>
+</div>
+
+<!-- ACCEPTABLE USE POLICY -->
+<div id="modal-acceptable" class="modal">
+    <div class="modal-content">
+        <button class="close-btn" onclick="closeModal('acceptable')">&times;</button>
+        <h2>Acceptable Use Policy</h2>
+        <p><strong>Last updated:</strong> June 2026</p>
+        <p>By using this website, you agree to comply with the following rules:</p>
+        <ul>
+            <li>You will not use the site for any unlawful, fraudulent, or malicious purpose.</li>
+            <li>You will not attempt to gain unauthorised access to our systems or data.</li>
+            <li>You will not transmit viruses, malware, or any harmful code.</li>
+            <li>You will not engage in harassment, abuse, or spamming through our contact channels.</li>
+            <li>You will not infringe upon intellectual property rights of RR Exports or third parties.</li>
+        </ul>
+        <p>We reserve the right to terminate access to any user who violates this policy. We also reserve the right to report illegal activities to law enforcement.</p>
+        <p>This policy is governed by the laws of India.</p>
+    </div>
+</div>
+
+<!-- COOKIE POLICY -->
+<div id="modal-cookies" class="modal">
+    <div class="modal-content">
+        <button class="close-btn" onclick="closeModal('cookies')">&times;</button>
+        <h2>Cookie Policy</h2>
+        <p><strong>Last updated:</strong> June 2026</p>
+        <p>This website uses cookies to enhance your experience. Cookies are small text files stored on your device.</p>
+        <h3>Types of cookies we use</h3>
+        <ul>
+            <li><strong>Essential cookies:</strong> Required for basic site operation (e.g., remembering your cookie preference). These do not require consent.</li>
+            <li><strong>Analytics cookies (optional):</strong> We may use a privacy‑friendly analytics tool to count visits and page views. These are only set if you accept.</li>
+        </ul>
+        <h3>Your consent</h3>
+        <p>When you first visit, we ask for your consent via a banner. You can accept or decline non‑essential cookies. You can change your preference at any time by clearing your browser cookies.</p>
+        <h3>Managing cookies</h3>
+        <p>Most browsers allow you to block or delete cookies. However, this may affect some functionality. For more, see your browser’s help section.</p>
+        <p>We do not share cookie data with third parties except as required by law.</p>
+    </div>
+</div>
+
+<!-- ========== COOKIE CONSENT BANNER ========== -->
+<div id="cookieBanner" class="cookie-banner">
+    <p>We use essential cookies for site operation. We’d also like to set optional analytics cookies to improve our site – but only with your consent. <a onclick="openModal('cookies')">Learn more</a></p>
+    <div class="btn-group">
+        <button class="btn-decline" onclick="setCookieConsent(false)">Decline</button>
+        <button class="btn-accept" onclick="setCookieConsent(true)">Accept</button>
+    </div>
+</div>
+
+<!-- ========== JAVASCRIPT ========== -->
+<script>
+    // ----- MODAL HANDLING -----
+    function openModal(id) {
+        const modal = document.getElementById('modal-' + id);
+        if (modal) modal.classList.add('open');
+    }
+    function closeModal(id) {
+        const modal = document.getElementById('modal-' + id);
+        if (modal) modal.classList.remove('open');
+    }
+    // Close modal on background click
+    document.querySelectorAll('.modal').forEach(m => {
+        m.addEventListener('click', function(e) {
+            if (e.target === this) this.classList.remove('open');
+        });
+    });
+
+    // ----- COOKIE CONSENT -----
+    function setCookieConsent(accepted) {
+        // Store preference for 365 days
+        const expiry = new Date();
+        expiry.setFullYear(expiry.getFullYear() + 1);
+        document.cookie = 'cookie_consent=' + (accepted ? 'accepted' : 'declined') +
+                          '; expires=' + expiry.toUTCString() + '; path=/; SameSite=Lax';
+        // Hide banner
+        document.getElementById('cookieBanner').classList.add('hidden');
+        // If accepted, we could load analytics here – but we have none yet.
+        if (accepted) {
+            console.log('Analytics consent granted (placeholder)');
+        } else {
+            console.log('Analytics declined');
+        }
+    }
+
+    // Check for existing consent on page load
+    (function checkConsent() {
+        const match = document.cookie.match(/cookie_consent=([^;]+)/);
+        if (match) {
+            // Already set, hide banner
+            document.getElementById('cookieBanner').classList.add('hidden');
+        } else {
+            // Show banner (default visible)
+            document.getElementById('cookieBanner').classList.remove('hidden');
+        }
+    })();
+
+    // ----- SMOOTH SCROLL FOR NAV (optional) -----
+    document.querySelectorAll('.nav-links a[href^="#"]').forEach(link => {
+        link.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if (targetId === '#') return;
+            const target = document.querySelector(targetId);
+            if (target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
