@@ -1,0 +1,20 @@
+name: Deploy to pico.sh
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Deploy to pico.sh
+        uses: picosh/pgs-action@v3
+        with:
+          user: blankz13
+          key: ${{ secrets.PICO_SSH_KEY }}
+          src: "./"
+          project: "rrexports"
